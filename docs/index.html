@@ -85,7 +85,7 @@ APP_DIR=my-app APP_ROOT=MyApp SCHEME=MyApp \
 
     <section id="journeys" aria-labelledby="journeys-h">
       <h2 id="journeys-h">Visible-English journeys and QA</h2>
-      <p class="sub">Journeys drive the app through the visible VoiceOver labels on screen and check outcomes against the app's own <code>update</code> — no synthetic ID catalog and no <code>waitUntil</code> loops. One executable runs headless (<code>--wire</code> + <code>coverage.json</code>), writes a deterministic living specification (<code>--spec</code> → <code>SPEC.md</code>), drives the iOS Simulator (<code>ui-tests</code> + <code>journey-media</code>), and passes <code>journey-qa</code>, which audits English claims against DSL traces, screenshots, and video with mandatory sabotaged negative controls.</p>
+      <p class="sub">Journeys drive the app through the visible VoiceOver labels on screen and check outcomes against the app's own <code>update</code> — no synthetic ID catalog and no <code>waitUntil</code> loops. One executable runs headless (<code>--wire</code> + <code>coverage.json</code>), writes a deterministic living specification (<code>--spec</code> → <code>SPEC.md</code>), drives the iOS Simulator (<code>ui-tests</code> + <code>journey-media</code>), and is checked by <code>journey-qa</code>. By default <code>journey-qa</code> compares the English claims with the DSL trace and the text on screen by fixed rules, and re-runs those rules on sabotaged copies of the evidence; judging screenshots and video needs a model backend to be configured, and the default rules can still pass a reworded false claim (<a href="https://github.com/LeanNative/leannative/issues/113">#113</a>).</p>
       <div class="split">
         <pre aria-label="Simple journey in Lean using visible-English selectors"><code><span class="k">def</span> tour : <span class="t">Journey</span> :=
   <span class="k">journey</span> <span class="s">"Counting, greeting, notes, and opening the site"</span>
@@ -120,11 +120,11 @@ APP_DIR=examples/simple APP_ROOT=Simple SCHEME=Simple \
   UI_JOURNEY="$PWD/examples/simple/.lake/build/bin/journeys" \
   framework/native/ci/ui-tests
 
-<span class="c"># 4. three-way audit + mandatory sabotaged negative controls</span>
+<span class="c"># 4. audit of claims against the trace, with sabotaged negative controls</span>
 framework/native/ci/journey-qa /tmp/simple-wire \
   --report /tmp/simple-qa.json</code></pre>
       </div>
-      <p class="fine">Read the <a href="https://github.com/LeanNative/leannative/blob/main/docs/JOURNEYS.md">Journeys &amp; QA guide</a>, the <a href="https://github.com/LeanNative/leannative/blob/main/ROADMAP.md">Roadmap</a> (pixel-level visual negative controls, post-link binary measurement, and the 2027 Mac Catalyst workbench), the companion book <a href="https://posix4e.github.io/growing-verified-systems/">Growing Verified Systems</a>, and the <a href="https://posix4e.github.io/lean-unique/inspector.html">interactive workbench preview</a>.</p>
+      <p class="fine">Read the <a href="https://github.com/LeanNative/leannative/blob/main/docs/JOURNEYS.md">Journeys &amp; QA guide</a>, the <a href="https://github.com/LeanNative/leannative/blob/main/ROADMAP.md">Roadmap</a> (pixel-level visual negative controls, post-link binary measurement, and the 2027 Mac Catalyst workbench), the companion book <a href="https://posix4e.github.io/growing-verified-systems/">Growing Verified Systems</a>, and a <a href="https://posix4e.github.io/lean-unique/inspector.html">mock-up of the planned workbench</a>.</p>
     </section>
 
     <section id="run" aria-labelledby="run-h">
@@ -148,7 +148,7 @@ framework/native/ci/journey-qa /tmp/simple-wire \
     <a href="https://github.com/LeanNative/leannative/blob/main/ROADMAP.md">Roadmap</a> ·
     <a href="https://github.com/LeanNative/leannative/blob/main/framework/native/README.md">Native platform guide</a> ·
     <a href="https://posix4e.github.io/growing-verified-systems/">Book</a> ·
-    <a href="https://posix4e.github.io/lean-unique/inspector.html">Workbench preview</a> ·
+    <a href="https://posix4e.github.io/lean-unique/inspector.html">Workbench mock-up</a> ·
     <a href="https://github.com/LeanNative/leannative/issues">Issues</a> ·
     <a href="https://github.com/winnowwallet/winnow-lean">Winnow</a>, a Bitcoin wallet built on it
   </footer>
