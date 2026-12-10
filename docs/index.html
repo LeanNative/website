@@ -24,6 +24,9 @@
       LeanNative
     </a>
     <nav aria-label="Main">
+      <a href="#journeys">Journeys</a>
+      <a href="#run">See it run</a>
+      <a href="https://github.com/LeanNative/leannative/blob/main/ROADMAP.md">Roadmap</a>
       <a href="https://github.com/LeanNative/leannative">GitHub</a>
     </nav>
   </header>
@@ -80,6 +83,50 @@ APP_DIR=my-app APP_ROOT=MyApp SCHEME=MyApp \
   .lake/packages/leannative/framework/native/ci/build-ios Debug iossim</code></pre>
     </section>
 
+    <section id="journeys" aria-labelledby="journeys-h">
+      <h2 id="journeys-h">Visible-English journeys and QA</h2>
+      <p class="sub">Journeys drive the app through the visible VoiceOver labels on screen and check outcomes against the app's own <code>update</code> — no synthetic ID catalog and no <code>waitUntil</code> loops. One executable runs headless (<code>--wire</code> + <code>coverage.json</code>), writes a deterministic living specification (<code>--spec</code> → <code>SPEC.md</code>), drives the iOS Simulator (<code>ui-tests</code> + <code>journey-media</code>), and passes <code>journey-qa</code>, which audits English claims against DSL traces, screenshots, and video with mandatory sabotaged negative controls.</p>
+      <div class="split">
+        <pre aria-label="Simple journey in Lean using visible-English selectors"><code><span class="k">def</span> tour : <span class="t">Journey</span> :=
+  <span class="k">journey</span> <span class="s">"Counting, greeting, notes, and opening the site"</span>
+    <span class="s">"Count against the model, greet Ada, jot notes, open the site."</span>
+    (slug := <span class="s">"tour"</span>)
+  <span class="k">where</span>
+    <span class="k">step</span> <span class="s">"Launching starts at Count: 0 with note actions disabled"</span> <span class="k">do</span>
+      launch
+      see <span class="s">"Count: 0"</span>
+      see <span class="s">"Greeting"</span> is <span class="s">"Nobody yet"</span>
+      isDisabled <span class="s">"Add"</span>
+      checkpoint <span class="s">"simple-launch"</span> <span class="s">"Count: 0 and Nobody yet"</span>
+
+    <span class="k">step</span> <span class="s">"Tapping +1 three times and −1 once matches update"</span> <span class="k">do</span>
+      click <span class="s">"+1"</span> (times := 3)
+      click <span class="s">"−1"</span>
+      <span class="k">let</span> counted := [Msg.inc, .inc, .inc, .dec].foldl
+        (<span class="k">fun</span> m msg =&gt; update msg m) app.init
+      see s!<span class="s">"Count: {counted.count}"</span>
+      enter <span class="s">"Ada"</span> into <span class="s">"Name"</span>
+      see <span class="s">"Greeting"</span> is <span class="s">"Hello, Ada"</span>
+      checkpoint <span class="s">"simple-counter"</span> <span class="s">"Count: 2 and Hello, Ada"</span></code></pre>
+        <pre aria-label="Four outputs from one journey executable"><code><span class="c"># 1. headless wire run + coverage.json (no simulator)</span>
+examples/simple/.lake/build/bin/journeys --wire /tmp/simple-wire
+
+<span class="c"># 2. deterministic living specification (SPEC.md)</span>
+examples/simple/.lake/build/bin/journeys \
+  --spec --spec-out SPEC.md /tmp/simple-spec
+
+<span class="c"># 3. iOS Simulator run + PNG screenshots + MP4 recording</span>
+APP_DIR=examples/simple APP_ROOT=Simple SCHEME=Simple \
+  UI_JOURNEY="$PWD/examples/simple/.lake/build/bin/journeys" \
+  framework/native/ci/ui-tests
+
+<span class="c"># 4. three-way audit + mandatory sabotaged negative controls</span>
+framework/native/ci/journey-qa /tmp/simple-wire \
+  --report /tmp/simple-qa.json</code></pre>
+      </div>
+      <p class="fine">Read the <a href="https://github.com/LeanNative/leannative/blob/main/docs/JOURNEYS.md">Journeys &amp; QA guide</a>, the <a href="https://github.com/LeanNative/leannative/blob/main/ROADMAP.md">Roadmap</a> (pixel-level visual negative controls, post-link binary measurement, and the 2027 Mac Catalyst workbench), the companion book <a href="https://posix4e.github.io/growing-verified-systems/">Growing Verified Systems</a>, and the <a href="https://posix4e.github.io/lean-unique/inspector.html">interactive workbench preview</a>.</p>
+    </section>
+
     <section id="run" aria-labelledby="run-h">
       <h2 id="run-h">See it run</h2>
       <div class="runs">
@@ -97,7 +144,11 @@ APP_DIR=my-app APP_ROOT=MyApp SCHEME=MyApp \
 
   <footer>
     <a href="https://github.com/LeanNative/leannative">Source</a> ·
+    <a href="https://github.com/LeanNative/leannative/blob/main/docs/JOURNEYS.md">Journeys &amp; QA</a> ·
+    <a href="https://github.com/LeanNative/leannative/blob/main/ROADMAP.md">Roadmap</a> ·
     <a href="https://github.com/LeanNative/leannative/blob/main/framework/native/README.md">Native platform guide</a> ·
+    <a href="https://posix4e.github.io/growing-verified-systems/">Book</a> ·
+    <a href="https://posix4e.github.io/lean-unique/inspector.html">Workbench preview</a> ·
     <a href="https://github.com/LeanNative/leannative/issues">Issues</a> ·
     <a href="https://github.com/winnowwallet/winnow-lean">Winnow</a>, a Bitcoin wallet built on it
   </footer>
