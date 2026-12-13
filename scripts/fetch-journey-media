@@ -4,7 +4,7 @@
   scripts/fetch-journey-media [--repo LeanNative/leannative] [--branch main] [--workflow check.yml]
                               [--out docs/journeys] [--from DIR]
 
-Each example's CI job (check.yml's `examples`, LeanNative's ios-app.yml) publishes its journey on an iPhone
+LeanNative's check.yml, one job (`check`), publishes each example's journey on an iPhone
 simulator as the artifact journey-media-<example>: screenshots, a recording, and journey-provenance.json. This
 finds the newest successful push run of the workflow on the branch that still has every example's artifact,
 downloads them, and checks each before writing anything: a version 2 journey-provenance.json for that example
