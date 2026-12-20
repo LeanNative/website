@@ -55,6 +55,12 @@ pre .k { color: var(--kw); } pre .s { color: var(--str); } pre .c { color: var(-
 .run p { margin: 0; text-align: center; }
 .run video { display: block; width: min(260px, 100%); aspect-ratio: 720 / 1566; height: auto; margin: 0 auto 14px; border-radius: 22px; background: var(--phone); }
 
+.apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.app { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+.app h3 { font-size: 1.2rem; letter-spacing: -0.01em; margin: 0 0 6px; }
+.app p { margin: 0; }
+.app .fine { margin-top: 14px; }
+
 footer { border-top: 1px solid var(--line); padding: 36px 0 56px; color: var(--muted); font-size: 0.93rem; }
 footer a { color: var(--muted); }
 
